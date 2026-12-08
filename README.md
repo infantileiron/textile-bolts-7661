@@ -32,3 +32,20 @@ python3 -m unittest
 设置三个不同的 CATALOG_*_TOKEN 后运行 `python3 -m app serve --seed`。使用 Docker 时，也可运行 `docker compose up --build`。默认绑定同机的 8000 端口。
 
 可用接口见 [HTTP 字段](docs/http.md)，上线与回滚规则见 [变更发布](docs/releases.md)。
+
+## 找布成功率报表（按取货库）
+
+独立的报表子包 `app.reporting`，用单独的 SQLite 库回放搜索与回执，口径与封账规则见
+[报表口径说明](docs/reporting.md)。空手班次计入分母、选中后撤回算失败、重复回执只算一次；
+成功按实际取货库、失败按搜索填写库归属，已封账批次不受迟到回执与回滚影响。
+
+```sh
+python3 -m app.reporting ingest B11 examples/reporting-events.jsonl
+python3 -m app.reporting report B11 --basis mixed   # mixed(默认)|requested|actual
+python3 -m app.reporting retract <event_id>          # 换版/回滚
+python3 -m app.reporting seal B11                    # 封账冻结
+python3 -m app.reporting benchmark --searches 300000 --receipts 900000 --seal
+```
+
+30 万搜索、约 90 万回执规模下，月底汇总（读增量计数）在 1 秒内、峰值内存低于 160 MiB；
+全量重放作为回滚/审计校验路径，并与增量结果交叉对账。

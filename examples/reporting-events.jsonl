@@ -1,0 +1,8 @@
+{"kind": "search", "event_id": "evt-search-001", "payload": {"search_id": "S-001", "warehouse": "WH-01", "occurred_at": "2026-12-08T08:05:00"}}
+{"kind": "receipt", "event_id": "evt-receipt-001", "payload": {"receipt_id": "R-001", "search_id": "S-001", "event": "selected", "warehouse": "WH-02", "occurred_at": "2026-12-08T09:00:00"}}
+{"kind": "search", "event_id": "evt-search-002", "payload": {"search_id": "S-002", "warehouse": "WH-01", "occurred_at": "2026-12-08T08:20:00"}}
+{"kind": "receipt", "event_id": "evt-receipt-002", "payload": {"receipt_id": "R-002", "search_id": "S-002", "event": "empty", "warehouse": null, "occurred_at": "2026-12-08T09:05:00"}}
+{"kind": "search", "event_id": "evt-search-003", "payload": {"search_id": "S-003", "warehouse": "WH-02", "occurred_at": "2026-12-08T08:35:00"}}
+{"kind": "receipt", "event_id": "evt-receipt-003a", "payload": {"receipt_id": "R-003", "search_id": "S-003", "event": "selected", "warehouse": "WH-02", "occurred_at": "2026-12-08T09:10:00"}}
+{"kind": "receipt", "event_id": "evt-receipt-003b", "payload": {"receipt_id": "R-003", "search_id": "S-003", "event": "selected", "warehouse": "WH-02", "occurred_at": "2026-12-08T09:10:05"}}
+{"kind": "receipt", "event_id": "evt-receipt-003w", "payload": {"receipt_id": "R-003w", "search_id": "S-003", "event": "withdrawn", "warehouse": "WH-02", "occurred_at": "2026-12-08T09:30:00"}}
